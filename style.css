@@ -1,0 +1,153 @@
+header{
+    background-color: #FBBF24;
+    color: #fff;
+    padding: 20px;
+}
+nav{
+    list-style: none;
+}
+nav ul li {
+    display:inline;
+    margin-right: 20px;
+    
+}
+nav ul li a{
+    color:#fff;
+    text-decoration: none;
+}
+nav ul li a:active{
+    color:#1E3A8A;
+}
+.heading{
+    text-align: center;
+    padding: 100px 20px;
+    
+}
+.heading h1{
+    font-size: 3rem;
+    margin-bottom: 30px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+h1{
+  text-align: center;
+  font-size:3rem;
+}
+.logo {
+  height: 50px; 
+  margin-left: 90%;
+  
+}
+.page1{
+  background-image: url(bg.png);
+  background-size:cover;
+  background-attachment: fixed;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    background-color: #1E3A8A;
+    color: #fff;
+  }
+
+
+  .btn{
+    display: inline block;
+    padding: 10px 20px;
+    background-color: #FBBF24;
+    color: #fff;
+    border-radius: 5px;
+  }
+  
+  
+  .input-section {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    gap: 12px;                 
+    overflow-x: auto;          
+    white-space: nowrap;  
+  }
+
+.input-section select,
+.input-section input,
+.input-section button {
+  flex: 0 0 auto;            
+  padding: 10px;
+  font-size: 16px;
+}
+
+
+  
+  
+.heading h1::after {
+  content: '';
+  display: block;
+  width: 80px;
+  height: 4px;
+  background-color: #fff; 
+  margin: 12px auto 0;
+  border-radius: 4px;
+}
+.input-section {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+  }
+  
+  .input-section label {
+    font-weight: bold;
+    margin-right: 10px;
+  }
+  
+  .input-section input[type="number"], .input-section input[type="date"] {
+    padding: 5px;
+    margin-right: 10px;
+  }
+  
+  .input-section button {
+    padding: 5px 10px;
+    background-color:  #FBBF24;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  
+  .expenses-list {
+    margin: 20px;
+  }
+  
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  
+  th, td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: left;
+  }
+  
+  th {
+    background-color: lightgray;
+    color: white;
+  }
+  
+  tfoot td {
+    font-weight: bold;
+  }
+  
+  .delete-btn {
+    padding: 5px 10px;
+    background-color: #f44336;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  

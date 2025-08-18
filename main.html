@@ -1,0 +1,141 @@
+<html>
+    <head>
+        <title>mainpage</title>
+        <link rel="stylesheet"  href="style.css">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+     </head>
+
+    <body>
+         <header>
+        <nav>
+            <ul>
+                <li><a href="home.html">Home</a> </li>
+                <li><a href="main.html">CoinTrol Tracker</a> </li>
+                 <li><a href="about.html">About</a></li>
+               <li><img src="logo.png" alt="CoinTrol Logo" class="logo"></li>
+             </ul>
+             
+
+        </nav>
+       </header>
+        <h1>CoinTrol</h1>
+        
+        <div class="input-section">
+        <label for="category-select">Categories:</label>
+        <select id="category-select">
+            <option value="housing">Housing Expenses</option>
+            <option value="Food & Groceries">Food & Groceries Expenses</option>
+            <option value="transportation">Transportation Expenses</option>
+            <option value="healthcare and insurance">Healthcare and insurance Expenses</option>
+            <option value=" Utilities and Monthly Bills"> Utilities and Monthly Bills</option>
+            <option value="Education and Learning">Education and Learning</option>
+            <option value="Shopping and Personal Items">Shopping and Personal Items</option>
+            <option value="Savings and Financial Goals">Savings and Financial Goals</option>
+            <option value="Debt Repayment">Debt Repayment</option>
+            <option value="Charity and Giving">Charity and Giving</option>
+            <option value="Entertainment and Leisure">Entertainment and Leisure</option>
+            
+        </select>
+        <label for="amount-input">Amount:</label>
+        <input type="number" id="amount-input" name="amount">
+        <label type="date-input">Date:</label>
+        <input type="date" id="date-input"   name="date">
+        <button id="add-btn">Add</button>
+        </div>
+
+        <div class="expenses-list">
+            <h2>Spending Overview</h2>
+            <table border="1%">
+                <thread>
+                    <tr>
+                        <th>Categories</th>
+                        <th>Amount</th>
+                        <th>Date</th>
+                        <th>Delete</th>
+                    </tr>
+                </thread>
+                <tbody id="expanse-table-body">
+
+                </tbody>
+                <tfoot>
+                    <tr >
+                        <td>Total</td>
+                        <td id="total-amount"></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                </tfoot>
+
+            </table>
+
+        </div>
+       
+
+     <script > 
+        let expenses = [];
+        let totalAmount = 0;
+
+        const categorySelect = document.getElementById('category-select');
+        const amountInput = document.getElementById('amount-input');
+        const dateInput = document.getElementById('date-input');
+        const addBtn = document.getElementById('add-btn');
+        const expensesTableBody = document.getElementById('expanse-table-body');
+        const totalAmountCell = document.getElementById('total-amount');
+
+        addBtn.addEventListener('click', function() {
+            const category = categorySelect.value;
+            const amount = Number(amountInput.value);
+            const date = dateInput.value;
+
+            if (category === '') {
+                alert('Please select a category');
+                return;
+            }
+            if (isNaN(amount) || amount <= 0) {
+                alert('Please enter a valid amount');
+                return;
+            }
+            if (date === '') {
+                alert('Please select a date');
+                return;
+            }
+
+   
+        const expense = { category, amount, date };
+        expenses.push(expense);
+
+        totalAmount += amount;
+        totalAmountCell.textContent = totalAmount;
+
+        const newRow = expensesTableBody.insertRow();
+
+        const categoryCell = newRow.insertCell();
+        const amountCell = newRow.insertCell();
+        const dateCell = newRow.insertCell();
+        const deleteCell = newRow.insertCell();
+
+        categoryCell.textContent = expense.category;
+        amountCell.textContent = expense.amount;
+        dateCell.textContent = expense.date;
+
+        const deleteBtn = document.createElement('button');
+        deleteBtn.textContent = 'Delete';
+        deleteBtn.classList.add('delete-btn');
+
+        deleteBtn.addEventListener('click', function() {
+                expenses.splice(expenses.indexOf(expense), 1);
+                totalAmount -= expense.amount;
+                totalAmountCell.textContent = totalAmount;
+                expensesTableBody.removeChild(newRow);
+            });
+
+            deleteCell.appendChild(deleteBtn);
+        });
+
+      
+     </script>
+    </body>
+   
+
+</html>    
